@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek: video editing and motion graphics</title>
+<meta name="claude:search" content="A minimalist one-page video editing portfolio. Each project shows a video on the left and its title and description on the right, stacking on phones. A showreel style site for a motion graphics editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--ink:#14161a;--soft:#5b616b;--line:#d9dce2;--blue:#2a45e8;--frame:#e7e9ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101216;--ink:#eef0f4;--soft:#9ba1ac;--line:#2a2e36;--blue:#8a9bff;--frame:#191c22;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,5vw,48px)}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;gap:16px;padding-top:28px;font-weight:500}
+.intro{padding-block:clamp(56px,10vw,120px) clamp(40px,6vw,72px)}
+h1{font-size:clamp(2.4rem,6.5vw,4.75rem);font-weight:700;max-width:15ch}
+.intro p{margin-top:20px;color:var(--soft);max-width:48ch}
+</style>
+<div class="wrap">
+  <header><span>Abhishek</span><a href="#contact">Contact</a></header>
+  <div class="intro">
+    <h1>Motion graphics that explain your product</h1>
+    <p>I'm a video editor and motion designer. Here is some of my work.</p>
+  </div>
+</div>
+
+<style>
+.project{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line);align-items:center}
+.screen{position:relative;aspect-ratio:16/9;background:var(--frame);border-radius:6px;overflow:hidden}
+.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+/* safe-area guides, like an editor's viewer */
+.empty{position:absolute;inset:7%;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:.95rem;
+  --c:var(--soft);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/22px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 22px,
+    linear-gradient(var(--c),var(--c)) 100% 0/22px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 22px,
+    linear-gradient(var(--c),var(--c)) 0 100%/22px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 22px,
+    linear-gradient(var(--c),var(--c)) 100% 100%/22px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 22px;
+  background-repeat:no-repeat}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:500}
+.project p{margin-top:12px;color:var(--soft);max-width:44ch}
+.project .kind{color:var(--ink);font-size:.95rem}
+@media (max-width:760px){.project{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap" id="work"></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,96px)}
+footer h2{margin-bottom:14px}
+footer a{font-size:1.15rem;overflow-wrap:anywhere}
+</style>
+<div class="wrap">
+  <footer id="contact">
+    <h2>Have a video in mind?</h2>
+    <!-- CHANGE: put your real email in both places -->
+    <a href="mailto:you@example.com">you@example.com</a>
+  </footer>
+</div>
+
+<script>
+// EDIT ONLY THIS LIST.
+// youtube: the part after "v=" or "youtu.be/" in your video link, e.g. "dQw4w9WgXcQ"
+const projects = [
+  {
+    youtube: "",
+    title: "Product animation, demo one",
+    description: "Say what the video had to explain and what you did to make it clear: pacing, transitions, typography.",
+    kind: "Concept project"
+  },
+  {
+    youtube: "",
+    title: "Product animation, demo two",
+    description: "Name the audience, the problem, and one editing choice you are proud of. Two sentences is enough.",
+    kind: "Concept project"
+  }
+];
+
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+};
+
+for (const p of projects) {
+  const row = el("article", "project");
+  const screen = el("div", "screen");
+  if (p.youtube) {
+    const frame = el("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(p.youtube) + "?rel=0";
+    frame.title = p.title;
+    frame.loading = "lazy";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    screen.append(frame);
+  } else {
+    screen.append(el("div", "empty", "Your video goes here"));
+  }
+  const text = el("div");
+  text.append(el("h2", "", p.title), el("p", "", p.description), el("p", "kind", p.kind));
+  row.append(screen, text);
+  document.getElementById("work").append(row);
+}
+</script>
+</body>
+</html>
