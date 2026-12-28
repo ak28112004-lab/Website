@@ -27,25 +27,24 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pan-text{transform:translate3d(var(--pan-x,0px),0,0);opacity:var(--pan-opacity,1)}
 .pan-text:is(a){display:inline-block}
 .pan-text:focus-visible,.pan-text:focus-within{transform:none;opacity:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pan-text{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.header-bar.is-fading .name-badge,.header-bar.is-fading nav a{opacity:1!important}.pan-text{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 
 <style>
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;font-weight:500}
- .header-bar{position:sticky;top:0;z-index:5;background:transparent}
+ .header-bar{position:sticky;top:0;z-index:5;background:none;border:0;backdrop-filter:none}
 header{padding:16px 0}
 header nav{display:flex;align-items:center;justify-content:flex-end}
-header a{text-decoration:none;color:var(--soft);background:transparent}
-header a:hover{color:var(--ink)}
-.name-badge{border:1px solid #684039;border-radius:8px;padding:7px 15px;color:var(--ink);background:transparent;font-weight:600;letter-spacing:.02em}
-.name-badge,header nav a{animation:header-fade-in .6s ease-out both}
-header nav a{animation-delay:.08s}
-.header-bar.is-scrolled .name-badge,.header-bar.is-scrolled nav a{animation:header-scroll-fade .45s ease-out both}
-.header-bar.is-scrolled nav a{animation-delay:.06s}
+header a,.name-badge{background:none;border:0;box-shadow:none;opacity:1;transition:opacity .4s ease}
+header a{text-decoration:none;color:var(--ink)}
+header a:hover{color:var(--accent)}
+.name-badge{color:var(--ink);font-weight:600;letter-spacing:.02em}
+.header-bar.is-fading .name-badge,.header-bar.is-fading nav a{opacity:.35}
+.header-bar:hover .name-badge,.header-bar:hover nav a,.header-bar:focus-within .name-badge,.header-bar:focus-within nav a{opacity:1}
 @keyframes header-fade-in{from{opacity:0}to{opacity:1}}
-@keyframes header-scroll-fade{from{opacity:.55}to{opacity:1}}
+.name-badge,header nav a{animation:header-fade-in .7s ease-out}
 .intro{padding-block:clamp(60px,10vw,125px) clamp(44px,6vw,76px)}
 h1{font-size:clamp(2.6rem,6.5vw,4.75rem);font-weight:700;max-width:17ch;letter-spacing:-.045em}
 .intro h1 span{color:var(--accent)}
@@ -168,8 +167,16 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
 }
 const headerBar = document.querySelector(".header-bar");
 let scrollPending = false;
+let lastHeaderScroll = Math.max(0, window.scrollY);
 function updateHeader() {
-  headerBar.classList.toggle("is-scrolled", window.scrollY > 24);
+  const current = Math.max(0, window.scrollY);
+  if (current <= 24) {
+    headerBar.classList.remove("is-fading");
+    lastHeaderScroll = current;
+  } else if (Math.abs(current - lastHeaderScroll) >= 4) {
+    headerBar.classList.toggle("is-fading", current > lastHeaderScroll);
+    lastHeaderScroll = current;
+  }
   scrollPending = false;
 }
 window.addEventListener("scroll", () => {
