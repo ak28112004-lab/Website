@@ -41,10 +41,10 @@ header a,.name-badge{background:none;border:0;box-shadow:none;opacity:1;transiti
 header a{text-decoration:none;color:var(--ink)}
 header a:hover{color:var(--accent)}
 .name-badge{color:var(--ink);font-weight:600;letter-spacing:.02em}
-.header-bar.is-fading .name-badge,.header-bar.is-fading nav a{opacity:.35}
-.header-bar:hover .name-badge,.header-bar:hover nav a,.header-bar:focus-within .name-badge,.header-bar:focus-within nav a{opacity:1}
-@keyframes header-fade-in{from{opacity:0}to{opacity:1}}
-.name-badge,header nav a{animation:header-fade-in .7s ease-out}
+.header-bar.is-fading .name-badge,.header-bar.is-fading nav a{opacity:0}
+.header-bar.is-fading nav a{pointer-events:none}
+.header-bar:focus-within .name-badge,.header-bar:focus-within nav a{opacity:1}
+.header-bar:focus-within nav a{pointer-events:auto}
 .intro{padding-block:clamp(60px,10vw,125px) clamp(44px,6vw,76px)}
 h1{font-size:clamp(2.6rem,6.5vw,4.75rem);font-weight:700;max-width:17ch;letter-spacing:-.045em}
 .intro h1 span{color:var(--accent)}
