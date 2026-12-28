@@ -11,7 +11,13 @@
 <style>
 :root{--bg:#101010;--ink:#f5f3f1;--soft:#b5b1af;--line:#333130;--accent:#ff563d;--frame:#1c1b1b;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:radial-gradient(ellipse at 85% 0%,#271815 0%,transparent 38%),var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+body{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#271815 0%,transparent 38%),var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+body::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:min(850px,90vh);
+  background-image:radial-gradient(circle at 0 0,#ff684d 1.5px,transparent 2px),linear-gradient(#b979661f 1px,transparent 1px),linear-gradient(90deg,#b979661f 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 48%,transparent 100%);
+  opacity:.7
+}
 .wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,5vw,48px)}
 h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 a{color:inherit;text-underline-offset:4px}
@@ -24,7 +30,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 <style>
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;font-weight:500}
+header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.5vw,30px);flex-wrap:wrap}
 header a{text-decoration:none;color:var(--soft)}
+header .email-link{font-size:.9rem;overflow-wrap:anywhere}
+@media(max-width:520px){header{align-items:flex-start}header nav{flex-direction:column;align-items:flex-end;gap:4px}header .email-link{font-size:.78rem}}
 header a:hover{color:var(--ink)}
 .name-badge{border:1px solid #684039;border-radius:8px;padding:7px 15px;color:var(--ink);background:#1c1615;font-weight:600;letter-spacing:.02em}
 .intro{padding-block:clamp(60px,10vw,125px) clamp(44px,6vw,76px)}
@@ -33,7 +42,13 @@ h1{font-size:clamp(2.6rem,6.5vw,4.75rem);font-weight:700;max-width:17ch;letter-s
 .intro p{margin-top:20px;color:var(--soft);max-width:48ch}
 </style>
 <div class="wrap">
-  <header><a href="#contact">Contact</a><span class="name-badge">Abhishek</span></header>
+  <header>
+    <span class="name-badge">Abhishek</span>
+    <nav aria-label="Contact links">
+      <a href="#contact">Contact</a>
+      <a class="email-link" href="mailto:ak28112004@gmail.com">ak28112004@gmail.com</a>
+    </nav>
+  </header>
   <div class="intro">
     <h1><span>Motion graphics</span> that explain your product</h1>
     <p>I'm a video editor and motion designer. Here is some of my work.</p>
