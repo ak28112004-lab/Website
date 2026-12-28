@@ -9,53 +9,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6f8;--ink:#14161a;--soft:#5b616b;--line:#d9dce2;--blue:#2a45e8;--frame:#e7e9ee;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101216;--ink:#eef0f4;--soft:#9ba1ac;--line:#2a2e36;--blue:#8a9bff;--frame:#191c22;color-scheme:dark}}
+:root{--bg:#101010;--ink:#f5f3f1;--soft:#b5b1af;--line:#333130;--accent:#ff563d;--frame:#1c1b1b;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 85% 0%,#271815 0%,transparent 38%),var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
 .wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,5vw,48px)}
 h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 a{color:inherit;text-underline-offset:4px}
-a:hover{color:var(--blue)}
-a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-body{background:linear-gradient(135deg,#f7f8ff 0%,#e6e3ff 48%,#f8e8ed 100%);background-attachment:fixed}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;font-weight:500}
-.name-badge{border:1px solid #7569b5;border-radius:10px;padding:8px 16px;background:#ffffff65;font-weight:600;letter-spacing:.02em}
-.intro{position:relative;isolation:isolate;padding-right:32%}
-.intro-art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:clamp(130px,27vw,310px);height:auto;z-index:-1;pointer-events:none;opacity:.8}
-@media(max-width:760px){.intro{padding-right:0}.intro-art{position:static;transform:none;display:block;width:120px;margin-top:22px;opacity:.85}}
-@media(prefers-color-scheme:dark){body{background:linear-gradient(135deg,#151526,#292442 50%,#372537);background-attachment:fixed}.name-badge{background:#ffffff0d;border-color:#a99ce4}.intro-art{opacity:.7}}
-.intro{padding-block:clamp(56px,10vw,120px) clamp(40px,6vw,72px)}
-h1{font-size:clamp(2.4rem,6.5vw,4.75rem);font-weight:700;max-width:15ch}
+header a{text-decoration:none;color:var(--soft)}
+header a:hover{color:var(--ink)}
+.name-badge{border:1px solid #684039;border-radius:8px;padding:7px 15px;color:var(--ink);background:#1c1615;font-weight:600;letter-spacing:.02em}
+.intro{padding-block:clamp(60px,10vw,125px) clamp(44px,6vw,76px)}
+h1{font-size:clamp(2.6rem,6.5vw,4.75rem);font-weight:700;max-width:17ch;letter-spacing:-.045em}
+.intro h1 span{color:var(--accent)}
 .intro p{margin-top:20px;color:var(--soft);max-width:48ch}
 </style>
 <div class="wrap">
   <header><a href="#contact">Contact</a><span class="name-badge">Abhishek</span></header>
   <div class="intro">
-    <h1>Motion graphics that explain your product</h1>
+    <h1><span>Motion graphics</span> that explain your product</h1>
     <p>I'm a video editor and motion designer. Here is some of my work.</p>
-    <svg class="intro-art" viewBox="0 0 260 260" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="orbit-color" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#6d58de"/><stop offset="1" stop-color="#d47ea6"/></linearGradient></defs>
-      <g fill="none" stroke="url(#orbit-color)" stroke-width="2">
-        <ellipse cx="130" cy="130" rx="112" ry="43" transform="rotate(-35 130 130)"/>
-        <ellipse cx="130" cy="130" rx="112" ry="43" transform="rotate(35 130 130)"/>
-        <ellipse cx="130" cy="130" rx="112" ry="43" transform="rotate(90 130 130)"/>
-        <circle cx="130" cy="130" r="31" stroke-dasharray="3 5"/>
-      </g>
-      <circle cx="40" cy="89" r="5" fill="#8064db"/><circle cx="215" cy="173" r="5" fill="#c978a5"/>
-    </svg>
   </div>
 </div>
 
 <style>
 .project{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line);align-items:center}
-.screen{position:relative;aspect-ratio:16/9;background:var(--frame);border-radius:6px;overflow:hidden}
+.screen{position:relative;aspect-ratio:16/9;background:var(--frame);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 /* safe-area guides, like an editor's viewer */
 .empty{position:absolute;inset:7%;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:.95rem;
