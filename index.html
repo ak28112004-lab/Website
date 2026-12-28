@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#101010;--ink:#f5f3f1;--soft:#b5b1af;--line:#333130;--accent:#ff563d;--frame:#1c1b1b;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#271815 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+body{position:relative;isolation:isolate;overflow-x:clip;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#271815 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
 body::before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;
   background-image:radial-gradient(circle at 0 0,#ff684d 1.5px,transparent 2px),linear-gradient(#b979661f 1px,transparent 1px),linear-gradient(90deg,#b979661f 1px,transparent 1px);
   background-size:64px 64px;
@@ -23,7 +23,11 @@ h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;le
 a{color:inherit;text-underline-offset:4px}
 a:hover{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Scroll-linked horizontal movement for page text. */
+.pan-text{transform:translate3d(var(--pan-x,0px),0,0);opacity:var(--pan-opacity,1)}
+.pan-text:is(a){display:inline-block}
+.pan-text:focus-visible,.pan-text:focus-within{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pan-text{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -173,6 +177,44 @@ window.addEventListener("scroll", () => {
   }
 }, { passive: true });
 updateHeader();
+
+// Pan text sideways as it passes the sticky header. Scrolling back restores it.
+const panTargets = Array.from(document.querySelectorAll(
+  ".intro h1, .intro p, .project > div:not(.screen), footer h2, footer a"
+));
+panTargets.forEach((element, index) => {
+  element.classList.add("pan-text");
+  element.dataset.panDirection = index % 2 === 0 ? "-1" : "1";
+});
+let panFrame = 0;
+function updateTextPan() {
+  panFrame = 0;
+  if (reducedMotion.matches) {
+    panTargets.forEach(element => {
+      element.style.removeProperty("--pan-x");
+      element.style.removeProperty("--pan-opacity");
+    });
+    return;
+  }
+  const headerBottom = headerBar.getBoundingClientRect().bottom;
+  const positions = panTargets.map(element => element.getBoundingClientRect());
+  panTargets.forEach((element, index) => {
+    const rect = positions[index];
+    const progress = Math.max(0, Math.min(1,
+      (headerBottom + 60 - rect.top) / (rect.height + 60)
+    ));
+    const direction = Number(element.dataset.panDirection);
+    element.style.setProperty("--pan-x", (direction * 72 * progress) + "px");
+    element.style.setProperty("--pan-opacity", String(1 - progress));
+  });
+}
+function scheduleTextPan() {
+  if (!panFrame) panFrame = window.requestAnimationFrame(updateTextPan);
+}
+window.addEventListener("scroll", scheduleTextPan, { passive: true });
+window.addEventListener("resize", scheduleTextPan);
+reducedMotion.addEventListener("change", scheduleTextPan);
+scheduleTextPan();
 </script>
 </body>
 </html>
