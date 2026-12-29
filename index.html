@@ -9,37 +9,70 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6f8;--ink:#14161a;--soft:#5b616b;--line:#d9dce2;--blue:#2a45e8;--frame:#e7e9ee;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101216;--ink:#eef0f4;--soft:#9ba1ac;--line:#2a2e36;--blue:#8a9bff;--frame:#191c22;color-scheme:dark}}
+:root{--bg:#101010;--ink:#f5f3f1;--soft:#b5b1af;--line:#333130;--accent:#ff563d;--frame:#1c1b1b;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+body{position:relative;isolation:isolate;overflow-x:clip;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#271815 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;
+  background-image:radial-gradient(circle at 0 0,#ff684d 1.5px,transparent 2px),linear-gradient(#b979661f 1px,transparent 1px),linear-gradient(90deg,#b979661f 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 48%,transparent 100%);
+  opacity:.7
+}
 .wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,5vw,48px)}
 h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 a{color:inherit;text-underline-offset:4px}
-a:hover{color:var(--blue)}
-a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Scroll-linked horizontal movement for page text. */
+.pan-text{transform:translate3d(var(--pan-x,0px),0,0);opacity:var(--pan-opacity,1)}
+.pan-text:is(a){display:inline-block}
+.pan-text:focus-visible,.pan-text:focus-within{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.header-bar.is-fading .name-badge,.header-bar.is-fading nav a{opacity:1!important}.header-bar.is-fading nav a{pointer-events:auto}.pan-text{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 
 <style>
-header{display:flex;justify-content:space-between;gap:16px;padding-top:28px;font-weight:500}
-.intro{padding-block:clamp(56px,10vw,120px) clamp(40px,6vw,72px)}
-h1{font-size:clamp(2.4rem,6.5vw,4.75rem);font-weight:700;max-width:15ch}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;font-weight:500}
+ .header-bar{position:sticky;top:0;z-index:5;background:none;border:0;backdrop-filter:none}
+header{padding:16px 0}
+header nav{display:flex;align-items:center;justify-content:flex-end}
+header a,.name-badge{background:none;border:0;box-shadow:none;opacity:1;transition:opacity .4s ease}
+header a{text-decoration:none;color:var(--ink)}
+header a:hover{color:var(--accent)}
+.name-badge{color:var(--ink);font-weight:600;letter-spacing:.02em}
+.header-bar.is-fading .name-badge,.header-bar.is-fading nav a{opacity:0}
+.header-bar.is-fading nav a{pointer-events:none}
+.header-bar:focus-within .name-badge,.header-bar:focus-within nav a{opacity:1}
+.header-bar:focus-within nav a{pointer-events:auto}
+.intro{padding-block:clamp(60px,10vw,125px) clamp(44px,6vw,76px)}
+h1{font-size:clamp(2.6rem,6.5vw,4.75rem);font-weight:700;max-width:17ch;letter-spacing:-.045em}
+.intro h1 span{color:var(--accent)}
 .intro p{margin-top:20px;color:var(--soft);max-width:48ch}
 </style>
+<div class="header-bar">
+  <div class="wrap">
+  <header>
+    <span class="name-badge">Abhishek</span>
+    <nav aria-label="Contact links">
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  </div>
+</div>
 <div class="wrap">
-  <header><span>Abhishek</span><a href="#contact">Contact</a></header>
   <div class="intro">
-    <h1>Motion graphics that explain your product</h1>
+    <h1><span>Motion graphics</span> that explain your product</h1>
     <p>I'm a video editor and motion designer. Here is some of my work.</p>
   </div>
 </div>
 
 <style>
 .project{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line);align-items:center}
-.screen{position:relative;aspect-ratio:16/9;background:var(--frame);border-radius:6px;overflow:hidden}
+.screen{position:relative;aspect-ratio:16/9;background:var(--frame);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.screen.will-reveal{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.screen.will-reveal:not(.is-visible):not(:focus-within){opacity:0;transform:translateY(24px) scale(.985)}
+@media(prefers-reduced-motion:reduce){.screen.will-reveal:not(.is-visible){opacity:1;transform:none}}
 .screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 /* safe-area guides, like an editor's viewer */
 .empty{position:absolute;inset:7%;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:.95rem;
@@ -128,6 +161,81 @@ for (const p of projects) {
   row.append(screen, text);
   document.getElementById("work").append(row);
 }
+// Animate only video frames as they enter the viewport.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.add("will-reveal");
+    observer.observe(screen);
+  });
+}
+const headerBar = document.querySelector(".header-bar");
+let scrollPending = false;
+let lastHeaderScroll = Math.max(0, window.scrollY);
+function updateHeader() {
+  const current = Math.max(0, window.scrollY);
+  if (current <= 24) {
+    headerBar.classList.remove("is-fading");
+    lastHeaderScroll = current;
+  } else if (Math.abs(current - lastHeaderScroll) >= 4) {
+    headerBar.classList.toggle("is-fading", current > lastHeaderScroll);
+    lastHeaderScroll = current;
+  }
+  scrollPending = false;
+}
+window.addEventListener("scroll", () => {
+  if (!scrollPending) {
+    scrollPending = true;
+    window.requestAnimationFrame(updateHeader);
+  }
+}, { passive: true });
+updateHeader();
+
+// Pan text sideways as it passes the sticky header. Scrolling back restores it.
+const panTargets = Array.from(document.querySelectorAll(
+  ".intro h1, .intro p, .project > div:not(.screen), footer h2, footer a"
+));
+panTargets.forEach((element, index) => {
+  element.classList.add("pan-text");
+  element.dataset.panDirection = index % 2 === 0 ? "-1" : "1";
+});
+let panFrame = 0;
+function updateTextPan() {
+  panFrame = 0;
+  if (reducedMotion.matches) {
+    panTargets.forEach(element => {
+      element.style.removeProperty("--pan-x");
+      element.style.removeProperty("--pan-opacity");
+    });
+    return;
+  }
+  const headerBottom = headerBar.getBoundingClientRect().bottom;
+  const positions = panTargets.map(element => element.getBoundingClientRect());
+  panTargets.forEach((element, index) => {
+    const rect = positions[index];
+    const progress = Math.max(0, Math.min(1,
+      (headerBottom + 60 - rect.top) / (rect.height + 60)
+    ));
+    const direction = Number(element.dataset.panDirection);
+    element.style.setProperty("--pan-x", (direction * 72 * progress) + "px");
+    element.style.setProperty("--pan-opacity", String(1 - progress));
+  });
+}
+function scheduleTextPan() {
+  if (!panFrame) panFrame = window.requestAnimationFrame(updateTextPan);
+}
+window.addEventListener("scroll", scheduleTextPan, { passive: true });
+window.addEventListener("resize", scheduleTextPan);
+reducedMotion.addEventListener("change", scheduleTextPan);
+scheduleTextPan();
 </script>
 </body>
 </html>
